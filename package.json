@@ -1,0 +1,52 @@
+{
+  "name": "drizzle-compilepick",
+  "version": "0.1.0",
+  "description": "TypeScript compiler transformer that analyzes property accesses on Drizzle ORM query results and rewrites queries to SELECT only used columns",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "default": "./dist/index.js"
+    },
+    "./transform": {
+      "types": "./dist/transform/index.d.ts",
+      "import": "./dist/transform/index.mjs",
+      "default": "./dist/transform/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "drizzle",
+    "drizzle-orm",
+    "typescript",
+    "transformer",
+    "compiler-plugin",
+    "ts-patch",
+    "select",
+    "optimization",
+    "columns"
+  ],
+  "license": "MIT",
+  "peerDependencies": {
+    "drizzle-orm": ">=0.29.0",
+    "typescript": ">=5.0.0"
+  },
+  "devDependencies": {
+    "drizzle-orm": "^0.44.0",
+    "typescript": "^5.8.0",
+    "ts-patch": "^3.3.0",
+    "vitest": "^3.2.0",
+    "@types/node": "^22.0.0",
+    "postgres": "^3.4.0"
+  }
+}
